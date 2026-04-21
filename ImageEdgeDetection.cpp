@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "ImageEdgeDetection.h"
 #include "ImageEdgeDetectionDlg.h"
+#include "GdiPlusInitializer.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -20,9 +21,7 @@ BOOL CImageEdgeDetectionApp::InitInstance()
 {
     CWinApp::InitInstance();
 
-    Gdiplus::GdiplusStartupInput gdiplusStartupInput;
-    ULONG_PTR gdiplusToken;
-    Gdiplus::GdiplusStartup(&gdiplusToken, &gdiplusStartupInput, NULL);
+    CGdiPlusInitializer gdiPlusInitializer;
 
     CImageEdgeDetectionDlg dlg;
     m_pMainWnd = &dlg;
@@ -33,8 +32,6 @@ BOOL CImageEdgeDetectionApp::InitInstance()
     else if (nResponse == IDCANCEL)
     {
     }
-
-    Gdiplus::GdiplusShutdown(gdiplusToken);
 
     return FALSE;
 }

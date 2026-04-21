@@ -107,6 +107,8 @@
     <ClInclude Include="ImageEdgeDetection.h" />
     <ClInclude Include="ImageEdgeDetectionDlg.h" />
     <ClInclude Include="ImageProcessor.h" />
+    <ClInclude Include="GdiPlusInitializer.h" />
+    <ClInclude Include="BitmapLocker.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp">

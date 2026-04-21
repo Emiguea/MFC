@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "ImageProcessor.h"
+#include "BitmapLocker.h"
 
 CImageProcessor::CImageProcessor(void)
     : m_pOriginalBitmap(NULL)
@@ -239,12 +240,14 @@ void CImageProcessor::BitmapToGrayMatrix(Bitmap* pBitmap, std::vector<std::vecto
     height = pBitmap->GetHeight();
     matrix.resize(height, std::vector<BYTE>(width, 0));
 
-    BitmapData bitmapData;
     Rect rect(0, 0, width, height);
-    pBitmap->LockBits(&rect, ImageLockModeRead, PixelFormat32bppARGB, &bitmapData);
+    CBitmapLocker locker(pBitmap, rect, ImageLockModeRead, PixelFormat32bppARGB);
 
-    BYTE* pPixels = (BYTE*)bitmapData.Scan0;
-    int stride = bitmapData.Stride;
+    if (!locker.IsLocked())
+        return;
+
+    BYTE* pPixels = locker.GetScan0();
+    int stride = locker.GetStride();
 
     for (int y = 0; y < height; y++)
     {
@@ -257,8 +260,6 @@ void CImageProcessor::BitmapToGrayMatrix(Bitmap* pBitmap, std::vector<std::vecto
             matrix[y][x] = (BYTE)((red * 0.299 + green * 0.587 + blue * 0.114) + 0.5);
         }
     }
-
-    pBitmap->UnlockBits(&bitmapData);
 }
 
 void CImageProcessor::GrayMatrixToBitmap(const std::vector<std::vector<BYTE>>& matrix, int width, int height, Bitmap*& pBitmap)
@@ -267,12 +268,14 @@ void CImageProcessor::GrayMatrixToBitmap(const std::vector<std::vector<BYTE>>& m
         delete pBitmap;
 
     pBitmap = new Bitmap(width, height, PixelFormat32bppARGB);
-    BitmapData bitmapData;
     Rect rect(0, 0, width, height);
-    pBitmap->LockBits(&rect, ImageLockModeWrite, PixelFormat32bppARGB, &bitmapData);
+    CBitmapLocker locker(pBitmap, rect, ImageLockModeWrite, PixelFormat32bppARGB);
 
-    BYTE* pPixels = (BYTE*)bitmapData.Scan0;
-    int stride = bitmapData.Stride;
+    if (!locker.IsLocked())
+        return;
+
+    BYTE* pPixels = locker.GetScan0();
+    int stride = locker.GetStride();
 
     for (int y = 0; y < height; y++)
     {
@@ -286,8 +289,6 @@ void CImageProcessor::GrayMatrixToBitmap(const std::vector<std::vector<BYTE>>& m
             pPixels[index + 3] = 255;
         }
     }
-
-    pBitmap->UnlockBits(&bitmapData);
 }
 
 void CImageProcessor::GradientToBitmap(const std::vector<std::vector<double>>& magnitude, int width, int height, Bitmap*& pBitmap)
