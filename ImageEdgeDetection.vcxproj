@@ -118,6 +118,8 @@
     <ClCompile Include="ImageEdgeDetection.cpp" />
     <ClCompile Include="ImageEdgeDetectionDlg.cpp" />
     <ClCompile Include="ImageProcessor.cpp" />
+    <ClCompile Include="GdiPlusInitializer.cpp" />
+    <ClCompile Include="BitmapLocker.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="ImageEdgeDetection.rc" />

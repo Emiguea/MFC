@@ -5,21 +5,8 @@
 class CGdiPlusInitializer
 {
 public:
-    CGdiPlusInitializer()
-        : m_gdiplusToken(0)
-    {
-        Gdiplus::GdiplusStartupInput gdiplusStartupInput;
-        Gdiplus::GdiplusStartup(&m_gdiplusToken, &gdiplusStartupInput, NULL);
-    }
-
-    ~CGdiPlusInitializer()
-    {
-        if (m_gdiplusToken != 0)
-        {
-            Gdiplus::GdiplusShutdown(m_gdiplusToken);
-            m_gdiplusToken = 0;
-        }
-    }
+    CGdiPlusInitializer();
+    ~CGdiPlusInitializer();
 
 private:
     CGdiPlusInitializer(const CGdiPlusInitializer&);
