@@ -29,26 +29,31 @@ void CImageProcessor::Reset()
 {
     if (m_pOriginalBitmap)
     {
+        m_pOriginalBitmap->Dispose();
         delete m_pOriginalBitmap;
         m_pOriginalBitmap = NULL;
     }
     if (m_pGaussianBitmap)
     {
+        m_pGaussianBitmap->Dispose();
         delete m_pGaussianBitmap;
         m_pGaussianBitmap = NULL;
     }
     if (m_pGradientBitmap)
     {
+        m_pGradientBitmap->Dispose();
         delete m_pGradientBitmap;
         m_pGradientBitmap = NULL;
     }
     if (m_pNMSBitmap)
     {
+        m_pNMSBitmap->Dispose();
         delete m_pNMSBitmap;
         m_pNMSBitmap = NULL;
     }
     if (m_pResultBitmap)
     {
+        m_pResultBitmap->Dispose();
         delete m_pResultBitmap;
         m_pResultBitmap = NULL;
     }
@@ -73,6 +78,7 @@ BOOL CImageProcessor::LoadImage(LPCTSTR lpszPath)
     {
         if (m_pOriginalBitmap)
         {
+            m_pOriginalBitmap->Dispose();
             delete m_pOriginalBitmap;
             m_pOriginalBitmap = NULL;
         }
@@ -358,7 +364,10 @@ void CImageProcessor::BitmapToGrayMatrix(Bitmap* pBitmap, std::vector<std::vecto
 void CImageProcessor::GrayMatrixToBitmap(const std::vector<std::vector<BYTE>>& matrix, int width, int height, Bitmap*& pBitmap)
 {
     if (pBitmap)
+    {
+        pBitmap->Dispose();
         delete pBitmap;
+    }
 
     pBitmap = new Bitmap(width, height, PixelFormat32bppARGB);
     Rect rect(0, 0, width, height);
